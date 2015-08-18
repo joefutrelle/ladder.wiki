@@ -1,4 +1,4 @@
-## Lesson: rules
+## Rules
 
 A Ladder program (or "script") is made out of rules. Each rule has a name. Ladder scripts are written in XML. Here is a simple ladder script with one rule that prints "Hello, world.":
 
@@ -25,7 +25,7 @@ Ladder has printed "Hello, world." and it has also generated a "solution". We'll
 
 Note: if you're unfamiliar with XML, you may want to learn the basics, because this tutorial will not cover XML itself. A popular way to learn XML is the XML tutorial on w3schools.com
 
-## Lesson: namespaces
+## Namespaces
 
 As Ladder scripts grow more complex, they have more and more names in them. To prevent the confusion this might cause, you can organize a Ladder script (or set of Ladder scripts) into namespasces. In this example, we have placed the previous rule in a namespace called "hello":
 
