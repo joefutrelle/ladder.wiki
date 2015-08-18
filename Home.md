@@ -8,7 +8,7 @@ Language guide:
 1. [[Matching]]
 1. [[Boolean expressions, hits and misses]]
 1. [[Finding and reading files]]
-1. [[Interpreting timestamps]]
+1. [[Parsing timestamps]]
 1. [[Using multiple rules]]
 1. [[Blocks and block-level modifiers]]
 
