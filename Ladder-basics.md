@@ -62,6 +62,8 @@ and get the same results as before. Namespaces can nest arbitrarily deep, but th
 
 Now if you invoke greetings.hello.main Ladder will print "Hello, world." but if you invoke greetings.goodbye.main Ladder will print "Goodbye, world." We won't be using namespaces again until later in the tutorial. For now, just remember that every rule has a name, and that name is in some namespace (even if it's the top-level, anonymous namespace).
 
+For more on namespaces, see [[Using multiple rules]].
+
 ## Variables 1
 
 Variables are how Ladder keeps track of things that it has found or that it is looking for. Each variable has a name, but unlike rule names, variable names are not organized into namespaces (more on that later).
