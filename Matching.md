@@ -192,4 +192,4 @@ fullname: "Joe Futrelle"
 }
 ```
 
-But what happens if we go back to giving it "Joe Futrelle" again, instead of "Futrelle, Joe". Now it generates no solutions. To solve this problem we need to tell Ladder to generate a solution if either pattern matches. We can do this with [[boolean expressions]].
+But what happens if we go back to giving it "Joe Futrelle" again, instead of "Futrelle, Joe". Now it generates no solutions. To solve this problem we need to tell Ladder to generate a solution if either pattern matches. We can do this with [[Boolean expressions]].
