@@ -19,6 +19,6 @@ So what is Ladder? It is a language for specify rules about strings and files. W
 1. test templates against the filesystem to see if a candidate pathname exists
 1. read lines from a file or URL and apply rules to them
 
-## How do you use Ladder?
+## How can I use Ladder?
 
-Ladder is defined as an XML language. Ladder files contain multiple rules. After parsing the XML file, rules can be invoked as Python functions.
+Ladder is defined as an XML language. Ladder files contain one or more rules. After parsing the XML file, a rule can be invoked as a Python function, passing text data in and receiving zero or more solutions produced by applying the rule to input data.
