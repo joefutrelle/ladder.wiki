@@ -1,3 +1,3 @@
 Welcome to the ladder wiki!
 
-Start here: [[What is Ladder]]?
+Start here: [[What is Ladder?]]
