@@ -4,7 +4,7 @@ Start here: [[What is Ladder?]]
 
 Language guide:
 
-1. [[Ladder basics]]
+1. [[Basics: rules and variables]]
 1. [[Matching]]
 1. [[Boolean expressions, hits and misses]]
 1. [[Finding and reading files]]
