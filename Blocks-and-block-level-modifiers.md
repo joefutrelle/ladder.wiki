@@ -33,7 +33,7 @@ This does not work:
 </rule>
 ```
 
-When we run this rule, each sub-expression generates solutions for the any block. That means if the first match succeeds, the rule will generate a solution--before testing the match. In the original example the testing was carried out because the match and test were surrounded by a rule, which contains an implicit all boolean expression.
+When we run this rule, each sub-expression generates solutions for the any block. That means if the first match succeeds, the rule will generate a solution--before testing the match. In the original example the testing was carried out because the match and test were surrounded by a rule, which contains an implicit `all` boolean expression.
 
 But there are two solutions that will work, even without using anonymous local blocks. The first is to introduce a second rule which invokes the previous rules:
 
