@@ -33,7 +33,7 @@ This does not work:
 </rule>
 ```
 
-When we run this rule, each sub-expression generates solutions for the any block. That means if the first match succeeds, the rule will generate a solution--before testing the match. In the original example the testing was carried out because the match and test were surrounded by a rule, which contains an implicit `all` boolean expression.
+When we run this rule, each sub-expression generates solutions for the `any` block. That means if the first match succeeds, the rule will generate a solution--before testing the match. In the original example the testing was carried out because the match and test were surrounded by a rule, which contains an implicit `all` boolean expression.
 
 But there are two solutions that will work, even without using anonymous local blocks. The first is to introduce a second rule which invokes the previous rules:
 
@@ -60,7 +60,7 @@ But there are two solutions that will work, even without using anonymous local b
 
 There's nothing wrong with doing it this way, and in fact it may be the best option in some situation.
 
-We can also just wrap each match/test clause in an explicit all block:
+We can also just wrap each match/test clause in an explicit `all` block:
 
 ```
 <rule name="both">
@@ -79,9 +79,9 @@ We can also just wrap each match/test clause in an explicit all block:
 </rule>
 ```
 
-This has the desired behavior. If the phone number has an area code and the first match succeeds, then the all block surrounding it will not generate a solution for the any block unless the test also succeeds. If the phone number doesn't have an area code, the next all block will generate a solution for it, as long as it passes the "555" test also enclosed in that all block.
+This has the desired behavior. If the phone number has an area code and the first match succeeds, then the `all` block surrounding it will not generate a solution for the `any` block unless the test also succeeds. If the phone number doesn't have an area code, the next `all` block will generate a solution for it, as long as it passes the "555" test also enclosed in that `all` block.
 
-But there's an even more concise and readable way to express this, which is based on the fact that Ladder treats match, and many other expressions, as a local block. That means it can contain sub-expressions, all of which are given the solution produced by the match before the match generates a solution for the rule or other expression that contains it. Because of that, we can rewrite the above as:
+But there's an even more concise and readable way to express this, which is based on the fact that Ladder treats `match`, and many other expressions, as a local block. That means it can contain sub-expressions, all of which are given the solution produced by the match before the match generates a solution for the rule or other expression that contains it. Because of that, we can rewrite the above as:
 
 ```
 <rule name="both">
@@ -98,7 +98,7 @@ But there's an even more concise and readable way to express this, which is base
 
 ## Block-level modifiers
 
-Anonymous local blocks can save us a couple lines of code. So? What's the big deal about that? There is none. The big deal about anonymous local blocks is their other capability--they can be used to apply block level modifiers. Block-level modifiers perform many useful filtering and modification of solutions that are difficult or impossible to perform using matches, binding, and tests.
+Anonymous local blocks can save us a couple lines of code. So? What's the big deal about that? There is none. The big deal about anonymous local blocks is their other capability--they can be used to apply _block level modifiers_. Block-level modifiers perform many useful filtering and modification of solutions that are difficult or impossible to perform using matches, binding, and tests.
 
 ### Count
 
@@ -147,7 +147,7 @@ line: ""2013-12-22T10:23:47Z",40.3,"
 }
 ```
 
-What if we just want the third line, whatever it is? Instead of using `count`and `test`, we can use the block-level modifier `nth`, and specify line 3. It will not produce any extra binding for the line number like count does:
+What if we just want the third line, whatever it is? Instead of using `count`and `test`, we can use the block-level modifier `nth`, and specify line 3. It will not produce any extra binding for the line number like `count` does:
 
 ```
 <rule name="main">
@@ -199,7 +199,7 @@ Solution 3 {'id': 'blenny'}
 Solution 4 {'id': 'monkfish'}
 ```
 
-In this case there is only one variable being considered, but distinct can handle any number of variables. Suppose we have this input data:
+In this case there is only one variable being considered, but `distinct` can handle any number of variables. Suppose we have this input data:
 
 ```
 ts,id,state
@@ -260,6 +260,7 @@ state: "dead"
 ```
 
 ### Rename and as
+
 Short variable names are useful, but sometimes a block generates solutions that shadow variables you want to retain:
 
 FIXME example
