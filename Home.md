@@ -2,6 +2,8 @@ Welcome to the ladder wiki!
 
 Start here: [[What is Ladder?]]
 
+[[Installation and prerequisites]]
+
 Language guide:
 
 1. [[Basics: rules and variables]]
