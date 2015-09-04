@@ -261,19 +261,99 @@ state: "dead"
 
 ### Rename and as
 
-Short variable names are useful, but sometimes a block generates solutions that shadow variables you want to retain:
+Short variable names are useful, but sometimes a block generates solutions that shadow variables you want to retain. For example if we invoke the `r.person_friends` rule from this script:
 
-FIXME example
+```
+<namespace name="r">
+  <rule name="person">
+    <vars names="name number">Jenny 867-5309</vars>
+  </rule>
+  <rule name="friends">
+    <vars names="name number" delim=",">
+      <vals>James Bond,007</vals>
+      <vals>Blink,182</vals>
+    </vars>
+  </rule>
+  <rule name="person_friends">
+    <invoke rule="r.person"/>
+    <invoke rule="r.friends"/>
+  </rule>
+</namespace>
+```
+
+we get the following solutions:
+
+```
+Solution 1 {
+  name: "James Bond"
+number: "007"
+}
+Solution 2 {
+  name: "Blink"
+number: "182"
+}
+```
 
 It's possible to stash the existing value of person in a temporary variable, but this is inconvenient:
 
-FIXME example
+```
+<namespace name="r">
+  <rule name="person">
+    <vars names="name number">Jenny 867-5309</vars>
+  </rule>
+  <rule name="friends">
+    <vars names="name number" delim=",">
+      <vals>James Bond,007</vals>
+      <vals>Blink,182</vals>
+    </vars>
+  </rule>
+  <rule name="person_friends">
+    <invoke rule="r.person"/>
+    <var name="person_name">${name}</var>
+    <var name="person_number">${number}</var>
+    <invoke rule="r.friends"/>
+  </rule>
+</namespace>
+```
 
-But it's more convenient to use the rename and as block-level modifiers, to accomplish the same thing:
+which gives these solutions:
 
-FIXME example
+```
+Solution 1 {
+         name: "James Bond"
+       number: "007"
+  person_name: "Jenny"
+person_number: "867-5309"
+}
+Solution 2 {
+         name: "Blink"
+       number: "182"
+  person_name: "Jenny"
+person_number: "867-5309"
+}
+```
 
-rename and as can rename multiple solution variables, just separate them with spaces.
+But it's more convenient to use the `rename` and `as` block-level modifiers, to accomplish the same objective:
+
+```
+<namespace name="r">
+  <rule name="person">
+    <vars names="name number">Jenny 867-5309</vars>
+  </rule>
+  <rule name="friends">
+    <vars names="name number" delim=",">
+      <vals>James Bond,007</vals>
+      <vals>Blink,182</vals>
+    </vars>
+  </rule>
+  <rule name="person_friends">
+    <invoke rule="r.person"/>
+    <invoke rule="r.friends" rename="name number" as="friend_name friend_number"/>
+  </rule>
+</namespace>
+```
+
+`rename` and `as` can rename one or more solution variables, just separate them with spaces as in the examples above.
 
 ### Include and exclude
 
