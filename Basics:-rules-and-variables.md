@@ -23,7 +23,7 @@ Solution 1 {}
 
 Ladder has printed "Hello, world." and it has also generated a "solution". We'll learn more about solutions later. Normally, Ladder is not called from the command line, but we'll be using that a lot in this tutorial to simplify the examples and make it easy to understand how to run them.
 
-Note: if you're unfamiliar with XML, you may want to learn the basics, because this tutorial will not cover XML itself. A popular way to learn XML is the XML tutorial on w3schools.com
+> Note: if you're unfamiliar with XML, you may want to learn the basics, because this tutorial will not cover XML itself. A popular way to learn XML is the XML tutorial on w3schools.com
 
 ## Namespaces
 
