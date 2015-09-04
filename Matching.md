@@ -193,3 +193,27 @@ fullname: "Joe Futrelle"
 ```
 
 But what happens if we go back to giving it "Joe Futrelle" again, instead of "Futrelle, Joe". Now it generates no solutions. To solve this problem we need to tell Ladder to generate a solution if either pattern matches. We can do this with [Boolean Expressions](Boolean expressions, hits and misses).
+
+## Matching: splitting
+
+Matching allows group variables to be bound to parts of a string that match parts of a pattern. But what if the string contains an undetermined number of segments that are separated by some pattern? (For example, a comma-delimited list of unknown length?) Ladder provides the `split` operator to do that. `split` is normally used by specifying a pattern and then a single group to repeatedly assign to each segment. For example, the following script:
+
+```
+<rule name="top" include="word">
+  <var name="sentence">Punctuation: it's important, and hard, to parse!</var>
+  <split var="sentence" pattern="[^\w']*" group="word"/>
+  <test var="word" ne=""/>
+</rule>
+```
+
+produces the following solutions:
+
+```
+Solution 1 {'word': 'Punctuation'}
+Solution 2 {'word': "it's"}
+Solution 3 {'word': 'important'}
+Solution 4 {'word': 'and'}
+Solution 5 {'word': 'hard'}
+Solution 6 {'word': 'to'}
+Solution 7 {'word': 'parse'}
+```
