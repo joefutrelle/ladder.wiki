@@ -119,7 +119,7 @@ Regular expressions are concise, but they can be difficult to read. Ladder inclu
 
 ## Matching: binding
 
-If you're waiting to learn about regular expressions, stop waiting and learn the basics before reading this lesson, because it will make the example much easier to understand. In this example, the main rule takes a URL and finds the hostname part of the URL. For example, the hostname part of http://www.google.com/groups is www.google.com.
+If you're waiting to learn about regular expressions, stop waiting and learn the basics before reading this lesson, because it will make the example much easier to understand. In this example, the main rule takes a URL and finds the hostname part of the URL. For example, the hostname part of http://www.google.com/calendar is www.google.com.
 
 To do this, our rule will use a regular expression that specifies a "group" that matches the hostname part, and then will use the groups attribute to bind a variable to whatever matched that group:
 
