@@ -82,7 +82,7 @@ invoking this rule from the command line does something we haven't seen before--
 Solution 1 {'greeting': 'Hello, world.'}
 ```
 
-a solution is a set of variables, where each one has a name and a value (aka a "binding"). Binding a variable in a rule results in the rule generating at least one solution, unless you explicitly prevent the rule from generating that solution. If you set a variable twice, the second value replaces the first. For instance this rule:
+a solution is a set of variables, where each one has a name and a value (aka a "binding"). Binding a variable in a rule results in the rule generating at least one solution, unless you explicitly prevent the rule from generating that solution. If you set a variable twice, the second value "shadows", or replaces, the first. For instance this rule:
 
 ```
 <rule name="hello">
