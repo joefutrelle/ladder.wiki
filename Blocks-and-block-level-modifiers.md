@@ -348,9 +348,27 @@ But it's more convenient to use the `rename` and `as` block-level modifiers, to 
   </rule>
   <rule name="person_friends">
     <invoke rule="r.person"/>
-    <invoke rule="r.friends" rename="name number" as="friend_name friend_number"/>
+    <invoke rule="r.friends" rename="name number"
+                             as="friend_name friend_number"/>
   </rule>
 </namespace>
+```
+
+which generates:
+
+```
+Solution 1 {
+  friend_name: "James Bond"
+friend_number: "007"
+         name: "Jenny"
+       number: "867-5309"
+}
+Solution 2 {
+  friend_name: "Blink"
+friend_number: "182"
+         name: "Jenny"
+       number: "867-5309"
+}
 ```
 
 `rename` and `as` can rename one or more solution variables, just separate them with spaces as in the examples above.
