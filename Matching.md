@@ -132,7 +132,7 @@ To do this, our rule will use a regular expression that specifies a "group" that
 now when we invoke the rule from the command line, we can bind url to some URL we want to process, and the rule will be invoked with that binding in place. That allows us to pass arguments to a rule, something that will be covered in more detail below. If we run
 
 ```
-python ladder myrule.xml host url=http://www.google.com/groups
+python ladder myrule.xml host url=http://www.google.com/calendar
 ```
 
 we will get this result:
@@ -140,7 +140,7 @@ we will get this result:
 ```
 Solution 1 {
 hostname: "www.google.com" 
-     url: "http://www.google.com/groups" 
+     url: "http://www.google.com/calendar" 
 }
 ```
 
@@ -168,7 +168,7 @@ fullname: "Joe Futrelle"
 }
 ```
 
-But this doesn't work:
+But the following doesn't work:
 
 ```
 python ladder firstlast.xml firstlast fullname="Futrelle, Joe"
