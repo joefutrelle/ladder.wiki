@@ -35,7 +35,7 @@ test supports the following attributes, with the following meanings:
 * ge: greater than or equal to
 * le: less than or equal to
 
-Note: these operations work properly on numbers even if the numbers have leading zeros or other formatting that would make a string comparison fail.
+> Note: comparison operations work properly on numbers even if the numbers have leading zeros or other formatting that would make a string comparison fail.
 
 The script above produces the following solutions:
 
