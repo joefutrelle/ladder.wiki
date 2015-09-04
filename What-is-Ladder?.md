@@ -11,7 +11,7 @@ Ladder is not a database or repository, and unlike a database or repository does
 1. do any kind of arithmetic beyond simple inequalities
 1. perform analysis or other computational work
 
-So what is Ladder? It is a language for specify rules about strings and files. When these rules are invoked, they can
+So what is Ladder? It is a language for specifying rules about strings and files, and searching for patterns that satisfy those rules. When these rules are invoked, they can
 
 1. convert a string into a set of variables
 1. generate candidate "solutions" by substituting variable values into templates
