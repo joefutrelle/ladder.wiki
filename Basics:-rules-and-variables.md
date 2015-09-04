@@ -27,7 +27,7 @@ Ladder has printed "Hello, world." and it has also generated a "solution". We'll
 
 ## Namespaces
 
-As Ladder scripts grow more complex, they have more and more names in them. To prevent the confusion this might cause, you can organize a Ladder script (or set of Ladder scripts) into namespasces. In this example, we have placed the previous rule in a namespace called "hello":
+As Ladder scripts grow more complex, they have more and more names in them. To prevent the confusion this might cause, you can organize a Ladder script (or set of Ladder scripts) into namespaces. In this example, we have placed the previous rule in a namespace called "hello":
 
 ```
 <namespace name="hello">
