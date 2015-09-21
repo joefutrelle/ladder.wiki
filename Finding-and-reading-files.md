@@ -7,7 +7,7 @@ In addition to generating and testing strings, Ladder can generate and test path
 
 We'll start with testing for the existence of files. Suppose that we're looking for the file /etc/myapp.conf. That is this simple:
 
-```
+```xml
 <rule name="main">
   <path match="/etc/myapp.conf"/>
 </rule>
@@ -15,7 +15,7 @@ We'll start with testing for the existence of files. Suppose that we're looking 
 
 If the file exists, this rule will generate a solution; otherwise it will not. The utility of this comes when we interpolate variables into the match expression. For example, given a variable called "my_img" whose value is pathname of a file with a "jpg" extension, this rule tests to see if there's a corresponding file with the same name but a "txt" extension:
 
-```
+```xml
 <rule name="main">
   <match var="my_img" pattern="(.*)\.jpg" groups="no_ext"/>
   <path match="${no_ext}.txt"/>
@@ -24,7 +24,7 @@ If the file exists, this rule will generate a solution; otherwise it will not. T
 
 If instead of looking for a specific file whose name we know, we want to list any file whose pathnames match a specific pattern, we can use filename globbing to do that. Filename globbing is a pattern language, like regular expressions but much simpler, that allows you to use "wildcards" in a pathname so that only part of the pathname needs to match. A simple filename globbing usage is to list a directory--we saw one of those in the examples above. This next example finds all files with the extension '.conf' that are one directory level down from /etc. When globbing, you can specify the variable to hold the matching pathname using the var attribute.
 
-```
+```xml
 <rule name="main">
   <path var="conf_file" match="/etc/*/*.conf"/>
 </rule>
@@ -53,7 +53,7 @@ In addition to finding files, Ladder can read files, at least if they are text f
 
 If we give the following rule the pathname to that file in a variable called path, it generates one solution per line with one variable binding for the timestamp and one for the value:
 
-```
+```xml
 <rule name="main">
   <lines var="line" file="${path}"/>
   <match var="line" pattern="(.*) (.*)" groups="timestamp value"/>
@@ -99,7 +99,7 @@ timestamp: "2013-12-22T10:23:47Z"
 
 A simple extension to this rule allows us to discard values that are out of range:
 
-```
+```xml
 <rule name="main">
   <lines var="line" file="${path}"/>
   <match var="line" pattern="(.*) (.*)" groups="timestamp value"/>
@@ -113,7 +113,7 @@ which will skip solution no. 4 above.
 
 `lines` works with URLs as well. Suppose we want to find out what time it is according to a web service. One such web service is available at earthtools.org. If you visit the URL http://www.earthtools.org/timezone/0/0 in a web browser, you'll see something like this:
 
-```
+```xml
 <?xml version="1.0" encoding="ISO-8859-1" ?>
 <timezone xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.earthtools.org/timezone.xsd">
   <version>1.0</version>
@@ -132,7 +132,7 @@ which will skip solution no. 4 above.
 
 The value we want is on the line with the utctime tag. We can read all the lines returned from that URL and parse the one we want using this rule:
 
-```
+```xml
 <rule name="main">
   <lines var="line" url="http://www.earthtools.org/timezone/0/0"/>
   <match var="line" pattern=".*&lt;utctime&gt;(.*)&lt;/utctime&gt;" groups="utc"/>
@@ -169,7 +169,7 @@ time,temperature,comments
 
 Using the `csv` statement, we can generate a solution for each line of the CSV file. Ladder handles the header row, quotation marks around CSV values, and empty values such as most of the data in the "comments" column. Here's the rule:
 
-```
+```xml
 <rule name="main">
   <csv file="log.csv"/>
 </rule>
@@ -219,7 +219,7 @@ Not all CSV data has headers. In that case you can specify what variable name to
 
 we could write this rule:
 
-```
+```xml
 <rule name="main">
   <csv file="log.csv" vars="ts temp notes"/>
 </rule>
