@@ -2,7 +2,7 @@
 
 Once you've located and parsed your Ladder file(s), each rule is associated with a Python function that can be dereferenced off of the `Resolver` instance. For example if I have the following Ladder file, `hgte.xml`:
 
-```
+```xml
 <namespace name="myrules">
   <rule name="people">
     <var name="person">
@@ -21,7 +21,7 @@ Once you've located and parsed your Ladder file(s), each rule is associated with
 
 I can invoke `myrules.greetpeople` like this:
 
-```
+```python
 from ladder import Resolver
 
 r = Resolver('hgte.xml')
@@ -31,7 +31,7 @@ r.myrules.greetpeople()
 
 The above invocation doesn't actually do anything with the solutions; to do that, iterate over them. Each solution is a dict:
 
-```
+```python
 for s in r.myrules.greetpeople():
     print s['greeting']
 ```
@@ -49,7 +49,7 @@ Hello, Alice.
 
 Data is passed to rules in bindings, that the rule can reference the same ways it refers to bindings it creates. Bindings are passed to rules as keyword arguments. For example, if I have the following Ladder script:
 
-```
+```xml
 <rule name="main">
   <first>
     <test var="a" lt="${b}">
@@ -62,7 +62,7 @@ Data is passed to rules in bindings, that the rule can reference the same ways i
 
 and I invoke it like this:
 
-```
+```python
 r.main(a=3,b=5)
 ```
 
