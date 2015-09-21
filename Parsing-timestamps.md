@@ -12,7 +12,7 @@ Consider the data file from the previous example, log.csv:
 
 In this example, we use the timestamp attribute of match to separate the ISO 8601 timestamp into its components:
 
-```
+```xml
 <rule name="main">
   <csv file="log.csv" vars="time temperature comments"/>
   <match var="time" timestamp="yyyy-mm-ddTHH:MM:SSZ"/>
@@ -52,7 +52,7 @@ but Ladder constructed this regular expression for us from the timestamp attribu
 
 Any other parts of the timestamp pattern will be treated just as they are in ordinary regular expressions. So we can combine timestamp patterns and constructs we're familiar with from the pattern attribute. For example the following rule
 
-```
+```xml
 <rule name="main">
   <var name="line">04/07/2012 07:13 Departed</var>
   <match var="line" timestamp="mm/dd/yyyy HH:MM (\w+)" groups="event"/>
@@ -75,7 +75,7 @@ event: "Departed"
 
 Even though it's possible to mix regular expression patterns and timestamp-style patterns like this, it can sometimes make the regular expressions harder to write, especially if you need to use a pattern like "HH" or one of the other shortcuts in your regular expression. For this reason it is often less error-prone to write an example such as the one above like this, where you first separate the date and time information from the rest of your data, and just use match timestamp on the date and time data:
 
-```
+```xml
 <rule name="main">
   <var name="line">04/07/2012 07:13 Departed</var>
   <match var="line" pattern="(.*) (\w+)" groups="ts event"/>
