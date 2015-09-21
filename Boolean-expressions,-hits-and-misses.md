@@ -2,7 +2,7 @@
 
 So far, when we've used tests, Ladder has required that all tests pass before a rule will generate a solution. That is simply Ladder's default behavior, and can be explicitly stated using the `all` solution generator block. For instance the following script:
 
-```
+```xml
 <rule name="firstlast">
   <match var="fullname" pattern="(\w+) (\w+)" groups="first last"/>
   <match var="fullname" pattern="(\w+), (\w+)" groups="last first"/>
@@ -11,7 +11,7 @@ So far, when we've used tests, Ladder has required that all tests pass before a 
 
 is equivalent to:
 
-```
+```xml
 <rule name="firstlast">
   <all>
     <match var="fullname" pattern="(\w+) (\w+)" groups="first last"/>
@@ -22,7 +22,7 @@ is equivalent to:
 
 The reason this can't be used to accomplish first/last name parsing for both the "Firstname Lastname" and "Lastname, Firstname" cases is that no name matches both of those patterns. However, all is not the only boolean solution generator block Ladder supports--we can also use `any`, which generates a solution any time any of the expressions enclosed in it generates a solution:
 
-```
+```xml
 <rule name="firstlast">
   <any>
     <match var="fullname" pattern="(\w+) (\w+)" groups="first last"/>
@@ -37,7 +37,7 @@ Another boolean expression is `first`. This is like `any`, except that it only g
 
 For example this rule:
 
-```
+```xml
 <rule name="main">
   <var name="a">
     <val>4</val>
@@ -78,7 +78,7 @@ b: "3"
 
 Finally, the `none` statement is a way to generate a solution every time its subexpressions do not generate solutions. This rule generates a solution for every input msg that does not contain "omg" or "lol":
 
-```
+```xml
 <rule name="main">
   <none>
     <match var="msg" pattern=".*\bomg\b.*"/>
