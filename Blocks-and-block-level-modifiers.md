@@ -2,8 +2,7 @@
 
 So far we've seen a lot of empty XML elements in a row in each rule. But most Ladder statements can contain other statements which are treated as an _anonymous local block_, or in other words, a rule without a name. This is especially useful inside of boolean expressions such as `first` or `any`, where each sub-expression affects the behavior of the enclosing boolean expression. For example suppose I have the following two rules, one of which matches phone numbers with area codes, but rejects 900 numbers, and the other of which matches phone numbers without area codes, but rejects numbers with the prefix "555":
 
-```
-<?xml version="1.0"?>
+```xml
 <namespace name="phone">
   <rule name="longDistance">
     <match var="number" pattern="\(?(\d{3})\)? *-? *(\d{3}) *-? *(\d{4})" groups="areaCode prefix lineNumber"/>
@@ -20,7 +19,7 @@ Suppose we want to combine these rules into a single rule that matches both kind
 
 This does not work:
 
-```
+```xml
 <rule name="both">
   <any>
     <match var="number" pattern="\(?(\d{3})\)? *-? *(\d{3}) *-? *(\d{4})" 
@@ -37,7 +36,7 @@ When we run this rule, each sub-expression generates solutions for the `any` blo
 
 But there are two solutions that will work, even without using anonymous local blocks. The first is to introduce a second rule which invokes the previous rules:
 
-```
+```xml
 <namespace name="phone">
   <rule name="longDistance">
     <match var="number" pattern="\(?(\d{3})\)? *-? *(\d{3}) *-? *(\d{4})" 
@@ -62,7 +61,7 @@ There's nothing wrong with doing it this way, and in fact it may be the best opt
 
 We can also just wrap each match/test clause in an explicit `all` block:
 
-```
+```xml
 <rule name="both">
   <any>
     <all>
@@ -83,7 +82,7 @@ This has the desired behavior. If the phone number has an area code and the firs
 
 But there's an even more concise and readable way to express this, which is based on the fact that Ladder treats `match`, and many other expressions, as a local block. That means it can contain sub-expressions, all of which are given the solution produced by the match before the match generates a solution for the rule or other expression that contains it. Because of that, we can rewrite the above as:
 
-```
+```xml
 <rule name="both">
   <any>
     <match var="number" pattern="\(?(\d{3})\)? *-? *(\d{3}) *-? *(\d{4})" groups="areaCode prefix lineNumber">
@@ -104,7 +103,7 @@ Anonymous local blocks can save us a couple lines of code. So? What's the big de
 
 Suppose you want to read the lines from a file using `lines`, but skip the first line. This can be accomplished using the block level modifier count, which sets a variable called "n" to an ordinal count of solutions produced by lines, and a clause that filters based on the value of n:
 
-```
+```xml
 <rule name="main">
   <lines var="line" file="log.csv" count="n"/>
   <test var="n" gt="1"/>
@@ -149,7 +148,7 @@ line: ""2013-12-22T10:23:47Z",40.3,"
 
 What if we just want the third line, whatever it is? Instead of using `count`and `test`, we can use the block-level modifier `nth`, and specify line 3. It will not produce any extra binding for the line number like `count` does:
 
-```
+```xml
 <rule name="main">
   <lines var="line" file="log.csv" nth="3"/>
 </rule>
@@ -184,7 +183,7 @@ ts,id
 
 We can do this simply with the `distinct` block-level modifier. distinct causes a block to throw away all variables in each solution it generates except those listed in the `distinct` attribute, and to return only one solution for each unique combination of those values:
 
-```
+```xml
 <rule name="main">
   <csv file="ids.csv" distinct="id"/>
 </rule>
@@ -220,7 +219,7 @@ ts,id,state
 
 and this rule:
 
-```
+```xml
 <rule name="main">
   <csv file="ids.csv" distinct="id state"/>
 </rule>
@@ -263,7 +262,7 @@ state: "dead"
 
 Short variable names are useful, but sometimes a block generates solutions that shadow variables you want to retain. For example if we invoke the `r.person_friends` rule from this script:
 
-```
+```xml
 <namespace name="r">
   <rule name="person">
     <vars names="name number">Jenny 867-5309</vars>
@@ -296,7 +295,7 @@ number: "182"
 
 It's possible to stash the existing value of person in a temporary variable, but this is inconvenient:
 
-```
+```xml
 <namespace name="r">
   <rule name="person">
     <vars names="name number">Jenny 867-5309</vars>
@@ -335,7 +334,7 @@ person_number: "867-5309"
 
 But it's more convenient to use the `rename` and `as` block-level modifiers, to accomplish the same objective:
 
-```
+```xml
 <namespace name="r">
   <rule name="person">
     <vars names="name number">Jenny 867-5309</vars>
