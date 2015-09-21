@@ -16,4 +16,4 @@ from ladder import get_resolver
 r = get_resolver('file.xml')
 ```
 
-One thing to note is that if you call `get_resolver` repeatedly, it will initially cache the parsed resolver and subsequently return the cached resolver.
+> Note: if you call `get_resolver` repeatedly, it will initially cache the parsed resolver and subsequently return the cached resolver, ignoring any changes that may have been made to the resolver's XML file
