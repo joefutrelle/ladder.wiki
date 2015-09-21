@@ -7,7 +7,7 @@ Matching serves two important purposes in Ladder:
 
 We'll start with filtering. The simplest filtering expression is a test statement. In this example, a month and day is generated, and then dates that don't occur on the calendar (such as February 31st) are filtered out with test:
 
-```
+```xml
 <rule name="main">
   <var name="month">
     <val>February</val>
@@ -80,7 +80,7 @@ Filtering can also be accomplished with regular expressions.
 
 To use regular expression matching to filter the previous example, we can rewrite it like this:
 
-```
+```xml
 <rule name="main">
   <var name="month">
     <val>February</val>
@@ -99,7 +99,7 @@ To use regular expression matching to filter the previous example, we can rewrit
 
 In addition to matching variables, you can match against values, in which you can do interpolation. This eliminates the need for a separate "monthday" variable in the previous example, which can be rewritten as:
 
-```
+```xml
 <rule name="main">
   <var name="month">
     <val>February</val>
@@ -123,7 +123,7 @@ If you're waiting to learn about regular expressions, stop waiting and learn the
 
 To do this, our rule will use a regular expression that specifies a "group" that matches the hostname part, and then will use the groups attribute to bind a variable to whatever matched that group:
 
-```
+```xml
 <rule name="host">
   <match var="url" pattern="https?://((\w+\.)*\w+)/.*" groups="hostname"/>
 </rule>
@@ -146,7 +146,7 @@ hostname: "www.google.com"
 
 Groups are very handy for parsing strings that are in various formats. This rule extracts the last name and first name of a person's full name:
 
-```
+```xml
 <rule name="firstlast">
   <match var="fullname" pattern="(\w+) (\w+)" groups="first last"/>
 </rule>
@@ -176,8 +176,8 @@ python ladder firstlast.xml firstlast fullname="Futrelle, Joe"
 
 which generates no solutions. To allow for both possibilities, we first need a regular expression that matches the second case. If you know regular expressions, that's easy:
 
-```
-<rule name="firstlast">
+```xml
+<rule name="lastfirst">
   <match var="fullname" pattern="(\w+), (\w+)" groups="last first"/>
 </rule>
 ```
@@ -198,7 +198,7 @@ But what happens if we go back to giving it "Joe Futrelle" again, instead of "Fu
 
 Matching allows group variables to be bound to parts of a string that match parts of a pattern. But what if the string contains an undetermined number of segments that are separated by some pattern? (For example, a comma-delimited list of unknown length?) Ladder provides the `split` operator to do that. `split` is normally used by specifying a pattern and then a single group to repeatedly assign to each segment. For example, the following script:
 
-```
+```xml
 <rule name="top" include="word">
   <var name="sentence">Punctuation: it's important, and hard, to parse!</var>
   <split var="sentence" pattern="[^\w']*" group="word"/>
